@@ -1,0 +1,20 @@
+{
+  "asset": "Monero",
+  "symbol": "XMR",
+  "quote_currency": "USD",
+  "source": "CoinGecko API (coins/monero/market_chart)",
+  "generated_at_utc": "2026-12-24T20:04:46.590997+00:00",
+  "data_start": "2025-12-25",
+  "data_end": "2026-12-24",
+  "observations": 365,
+  "latest_price_usd": 382.83137595025926,
+  "return_30d": -0.212706819986887,
+  "return_90d": -0.3231249824748066,
+  "sma_30d_usd": 371.9224380264694,
+  "sma_90d_usd": 497.2468125524654,
+  "price_vs_sma_30d": "above",
+  "annualized_volatility_30d": 1.4633685047621032,
+  "annualized_volatility_90d": 0.9763200715177833,
+  "max_drawdown_available_history": -0.6527175644087723,
+  "methodology": "Simple returns; sample standard deviation annualized by sqrt(365); drawdown measured against prior running peak. Descriptive only."
+}
