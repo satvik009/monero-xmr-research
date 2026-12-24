@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Calculate descriptive trend and risk indicators from the daily CSV."""
+"""Calculate descriptive trend and pattern indicators from the daily CSV."""
 
 import csv
 import json
 import math
 import statistics
 import sys
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -52,6 +53,26 @@ def analyze():
     last = prices[-1]
     sma30 = mean(prices[-30:]) if len(prices) >= 30 else None
     sma90 = mean(prices[-90:]) if len(prices) >= 90 else None
+
+    month_prices = {}
+    for row in rows:
+        month_prices[row["date"][:7]] = float(row["price_usd"])
+    monthly_returns = defaultdict(list)
+    ordered_months = sorted(month_prices)
+    for previous_month, current_month in zip(ordered_months, ordered_months[1:]):
+        if month_prices[previous_month] > 0:
+            month_number = int(current_month[5:7])
+            monthly_returns[month_number].append(month_prices[current_month] / month_prices[previous_month] - 1)
+    monthly_seasonality = {}
+    for month in range(1, 13):
+        samples = monthly_returns[month]
+        monthly_seasonality[f"{month:02d}"] = {
+            "observations": len(samples),
+            "mean_return": mean(samples),
+            "median_return": statistics.median(samples) if samples else None,
+            "positive_return_share": mean([1.0 if value > 0 else 0.0 for value in samples]),
+        }
+
     summary = {
         "asset": "Monero",
         "symbol": "XMR",
@@ -70,7 +91,8 @@ def analyze():
         "annualized_volatility_30d": annualized_volatility(returns, 30),
         "annualized_volatility_90d": annualized_volatility(returns, 90),
         "max_drawdown_available_history": max_drawdown,
-        "methodology": "Simple returns; sample standard deviation annualized by sqrt(365); drawdown measured against prior running peak. Descriptive only.",
+        "monthly_seasonality": monthly_seasonality,
+        "methodology": "Simple returns; sample standard deviation annualized by sqrt(365); drawdown measured against prior running peak; monthly returns compare each observed month's last price with the preceding observed month. Descriptive only.",
     }
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")

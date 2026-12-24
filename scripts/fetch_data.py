@@ -18,11 +18,14 @@ FIELDS = ("prices", "market_caps", "total_volumes")
 
 def fetch():
     headers = {"accept": "application/json", "user-agent": "monero-xmr-research/1.0"}
-    api_key = os.environ.get("COINGECKO_API_KEY")
-    days = "max" if api_key else "365"
+    pro_key = os.environ.get("COINGECKO_PRO_API_KEY")
+    demo_key = os.environ.get("COINGECKO_DEMO_API_KEY")
+    if pro_key:
+        headers["x-cg-pro-api-key"] = pro_key
+    elif demo_key:
+        headers["x-cg-demo-api-key"] = demo_key
+    days = "max" if pro_key else "365"
     url = f"https://api.coingecko.com/api/v3/coins/monero/market_chart?vs_currency=usd&days={days}"
-    if api_key:
-        headers["x-cg-demo-api-key"] = api_key
     request = Request(url, headers=headers)
     for attempt in range(4):
         try:
