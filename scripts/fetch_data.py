@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch and normalize CoinGecko's maximum available Monero market history."""
+"""Fetch and normalize CoinGecko's available Monero market history."""
 
 import csv
 import json
@@ -13,16 +13,17 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "monero_daily.csv"
-URL = "https://api.coingecko.com/api/v3/coins/monero/market_chart?vs_currency=usd&days=max"
 FIELDS = ("prices", "market_caps", "total_volumes")
 
 
 def fetch():
     headers = {"accept": "application/json", "user-agent": "monero-xmr-research/1.0"}
     api_key = os.environ.get("COINGECKO_API_KEY")
+    days = "max" if api_key else "365"
+    url = f"https://api.coingecko.com/api/v3/coins/monero/market_chart?vs_currency=usd&days={days}"
     if api_key:
         headers["x-cg-demo-api-key"] = api_key
-    request = Request(URL, headers=headers)
+    request = Request(url, headers=headers)
     for attempt in range(4):
         try:
             with urlopen(request, timeout=30) as response:
@@ -45,7 +46,7 @@ def fetch():
     if not isinstance(payload, dict) or not any(isinstance(payload.get(key), list) for key in FIELDS):
         raise RuntimeError(f"Unexpected CoinGecko response: {json.dumps(payload)[:500]}")
 
-    days = {}
+    days_by_date = {}
     for key in FIELDS:
         series = payload.get(key, [])
         if not isinstance(series, list):
@@ -61,22 +62,22 @@ def fetch():
                 continue
             if number < 0:
                 continue
-            days.setdefault(date, {})[key] = number
+            days_by_date.setdefault(date, {})[key] = number
 
-    if not days:
+    if not days_by_date:
         raise RuntimeError("CoinGecko returned no usable daily observations")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=("date", "price_usd", "market_cap_usd", "volume_usd"))
         writer.writeheader()
-        for date, values in sorted(days.items()):
+        for date, values in sorted(days_by_date.items()):
             writer.writerow({
                 "date": date,
                 "price_usd": values.get("prices", ""),
                 "market_cap_usd": values.get("market_caps", ""),
                 "volume_usd": values.get("total_volumes", ""),
             })
-    print(f"Wrote {len(days)} daily rows ({min(days)} to {max(days)}) to {OUTPUT.relative_to(ROOT)}")
+    print(f"Wrote {len(days_by_date)} daily rows ({min(days_by_date)} to {max(days_by_date)}) to {OUTPUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

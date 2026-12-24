@@ -5,11 +5,11 @@ A public, reproducible workspace for exploring Monero's USD market history. The 
 ## Data
 
 - **Source:** [CoinGecko API](https://www.coingecko.com/en/api/documentation), asset `monero`, USD.
-- **Coverage:** The API's maximum history available to the configured access tier (`days=max`). Coverage may be limited by provider plan, API availability, or rate limits; see `data/README.md` and the generated summary for actual dates.
+- **Coverage:** Without an API key, the public API provides a rolling window of up to 365 days. With `COINGECKO_API_KEY` set to a plan that includes full historical access, the fetcher requests the maximum available history. Provider plan and rate limits determine actual coverage; confirm the generated summary's date range.
 - **Frequency:** One observation per UTC calendar day, selected from the last available observation that day. Market data is provider-reported and may be revised.
 - **Files:** `data/monero_daily.csv` contains the normalized series; `data/summary.json` contains computed indicators and the source timestamp.
 
-The scheduled GitHub Actions workflow refreshes the files daily and commits changed outputs. You can also run it from **Actions → Update Monero data → Run workflow**. The first successful workflow run creates the dataset; no prices have been fabricated or embedded in this starter commit. For CoinGecko access requiring a key, add a repository Actions secret named `COINGECKO_API_KEY`.
+The scheduled GitHub Actions workflow refreshes the files daily and commits changed outputs. You can also run it from **Actions → Update Monero data → Run workflow**. Add a repository Actions secret named `COINGECKO_API_KEY` to request longer history (a plan with historical access is required). The dataset appears after a successful workflow run; no prices have been fabricated or embedded in this starter commit.
 
 ## Run locally
 
@@ -34,4 +34,4 @@ These are descriptive statistics, not predictions. A trend label based on a movi
 
 ## Reproducibility and limitations
 
-The fetcher stores the raw provider's daily price, market-cap, and volume observations in a normalized CSV; the analysis is deterministic for a given CSV. API access and historical coverage are controlled by CoinGecko, not this project. Check the source's terms and verify coverage before drawing conclusions. This repository does not provide investment, legal, or tax advice.
+The fetcher stores the provider's daily price, market-cap, and volume observations in a normalized CSV; the analysis is deterministic for a given CSV. API access and historical coverage are controlled by CoinGecko, not this project. Check the source's terms and verify coverage before drawing conclusions. This repository does not provide investment, legal, or tax advice.

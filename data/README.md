@@ -9,6 +9,6 @@
 | `market_cap_usd` | Reported market capitalization in USD |
 | `volume_usd` | Reported 24-hour volume in USD |
 
-`summary.json` is derived from this CSV by `scripts/analyze.py`. Its `data_start` and `data_end` fields describe the actual series coverage; its `generated_at_utc` is the analysis time. Missing values are left blank in the CSV and excluded where appropriate.
+`summary.json` is derived from this CSV by `scripts/analyze.py`. Its `data_start` and `data_end` fields describe actual coverage; `generated_at_utc` is the analysis time. Missing values are left blank in the CSV and excluded where appropriate.
 
-A successful workflow run is needed to populate/update these files. Historical coverage depends on the CoinGecko API plan and can change. Cite CoinGecko as the source when reusing the dataset and check its API terms. Do not treat this dataset as a complete record of Monero network activity.
+Without a CoinGecko API key, coverage is limited to the public API's rolling 365-day window. With a key for a plan that grants full historical access, the fetcher requests maximum history. A successful workflow run is needed to populate/update these files. Cite CoinGecko as the source when reusing the dataset and check its API terms. Do not treat this dataset as a complete record of Monero network activity.
