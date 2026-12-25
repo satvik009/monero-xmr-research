@@ -3,18 +3,92 @@
   "symbol": "XMR",
   "quote_currency": "USD",
   "source": "CoinGecko API (coins/monero/market_chart)",
-  "generated_at_utc": "2026-12-24T20:04:46.590997+00:00",
-  "data_start": "2025-12-25",
-  "data_end": "2026-12-24",
+  "generated_at_utc": "2026-12-25T13:57:56.208429+00:00",
+  "data_start": "2025-12-26",
+  "data_end": "2026-12-25",
   "observations": 365,
-  "latest_price_usd": 382.83137595025926,
-  "return_30d": -0.212706819986887,
-  "return_90d": -0.3231249824748066,
-  "sma_30d_usd": 371.9224380264694,
-  "sma_90d_usd": 497.2468125524654,
+  "latest_price_usd": 387.41038852661865,
+  "return_30d": -0.23980358917842548,
+  "return_90d": -0.30501775761339467,
+  "sma_30d_usd": 367.72018613123527,
+  "sma_90d_usd": 495.31472353635075,
   "price_vs_sma_30d": "above",
-  "annualized_volatility_30d": 1.4633685047621032,
-  "annualized_volatility_90d": 0.9763200715177833,
+  "annualized_volatility_30d": 1.4534842646035562,
+  "annualized_volatility_90d": 0.9770869224434103,
   "max_drawdown_available_history": -0.6527175644087723,
-  "methodology": "Simple returns; sample standard deviation annualized by sqrt(365); drawdown measured against prior running peak. Descriptive only."
+  "monthly_seasonality": {
+    "01": {
+      "observations": 1,
+      "mean_return": 0.0495535770589266,
+      "median_return": 0.0495535770589266,
+      "positive_return_share": 1.0
+    },
+    "02": {
+      "observations": 1,
+      "mean_return": -0.26578142520620884,
+      "median_return": -0.26578142520620884,
+      "positive_return_share": 0.0
+    },
+    "03": {
+      "observations": 1,
+      "mean_return": -0.05094197672713896,
+      "median_return": -0.05094197672713896,
+      "positive_return_share": 0.0
+    },
+    "04": {
+      "observations": 1,
+      "mean_return": 0.17161003524658835,
+      "median_return": 0.17161003524658835,
+      "positive_return_share": 1.0
+    },
+    "05": {
+      "observations": 1,
+      "mean_return": -0.01569190591785019,
+      "median_return": -0.01569190591785019,
+      "positive_return_share": 0.0
+    },
+    "06": {
+      "observations": 1,
+      "mean_return": -0.1487236317687206,
+      "median_return": -0.1487236317687206,
+      "positive_return_share": 0.0
+    },
+    "07": {
+      "observations": 1,
+      "mean_return": 0.14242600036143283,
+      "median_return": 0.14242600036143283,
+      "positive_return_share": 1.0
+    },
+    "08": {
+      "observations": 1,
+      "mean_return": 0.3521083405847476,
+      "median_return": 0.3521083405847476,
+      "positive_return_share": 1.0
+    },
+    "09": {
+      "observations": 1,
+      "mean_return": 0.11304401433469868,
+      "median_return": 0.11304401433469868,
+      "positive_return_share": 1.0
+    },
+    "10": {
+      "observations": 1,
+      "mean_return": 0.08368960287913318,
+      "median_return": 0.08368960287913318,
+      "positive_return_share": 1.0
+    },
+    "11": {
+      "observations": 1,
+      "mean_return": -0.30408588933023184,
+      "median_return": -0.30408588933023184,
+      "positive_return_share": 0.0
+    },
+    "12": {
+      "observations": 1,
+      "mean_return": -0.052057335951332995,
+      "median_return": -0.052057335951332995,
+      "positive_return_share": 0.0
+    }
+  },
+  "methodology": "Simple returns; sample standard deviation annualized by sqrt(365); drawdown measured against prior running peak; monthly returns compare each observed month's last price with the preceding observed month. Descriptive only."
 }
