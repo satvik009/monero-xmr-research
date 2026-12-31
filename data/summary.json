@@ -3,25 +3,25 @@
   "symbol": "XMR",
   "quote_currency": "USD",
   "source": "CoinGecko API (coins/monero/market_chart)",
-  "generated_at_utc": "2026-12-30T14:28:30.557343+00:00",
-  "data_start": "2025-12-31",
-  "data_end": "2026-12-30",
+  "generated_at_utc": "2026-12-31T14:39:59.638799+00:00",
+  "data_start": "2026-01-01",
+  "data_end": "2026-12-31",
   "observations": 365,
-  "latest_price_usd": 396.39790833253255,
-  "return_30d": -0.03006604784878686,
-  "return_90d": -0.2722461764480002,
-  "sma_30d_usd": 359.89689921911867,
-  "sma_90d_usd": 487.0310337219196,
+  "latest_price_usd": 401.6562573717374,
+  "return_30d": 0.019545485472873603,
+  "return_90d": -0.2614828075557295,
+  "sma_30d_usd": 360.150083604963,
+  "sma_90d_usd": 485.44973591355716,
   "price_vs_sma_30d": "above",
-  "annualized_volatility_30d": 1.3598675951510828,
-  "annualized_volatility_90d": 0.9973415093966129,
+  "annualized_volatility_30d": 1.3536130006158051,
+  "annualized_volatility_90d": 0.9978282520896057,
   "max_drawdown_available_history": -0.6527175644087723,
   "monthly_seasonality": {
     "01": {
-      "observations": 1,
-      "mean_return": 0.0495535770589266,
-      "median_return": 0.0495535770589266,
-      "positive_return_share": 1.0
+      "observations": 0,
+      "mean_return": null,
+      "median_return": null,
+      "positive_return_share": null
     },
     "02": {
       "observations": 1,
@@ -85,8 +85,8 @@
     },
     "12": {
       "observations": 1,
-      "mean_return": -0.03006604784878686,
-      "median_return": -0.03006604784878686,
+      "mean_return": -0.017199553959247993,
+      "median_return": -0.017199553959247993,
       "positive_return_share": 0.0
     }
   },
